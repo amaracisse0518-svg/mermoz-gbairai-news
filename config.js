@@ -1,7 +1,4 @@
-// Mermoz Gbairai News — configuration
-// Collez ici les 2 valeurs de votre projet Supabase (Project Settings → API).
-// Laissés vides, l'appli tourne en « mode démo » : les gbairais restent sur l'appareil.
 window.GBAIRAI_CONFIG = {
-  supabaseUrl: "",      // ex. "https://abcdefgh.supabase.co"
-  supabaseAnonKey: ""   // la clé « anon public » (jamais la clé service_role)
+  supabaseUrl: "https://wqslutxpyjzaxnmlkaev.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indxc2x1dHhweWp6YXhubWxrYWV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NTgxMTAsImV4cCI6MjExMTMzNDExMH0.nUN40YS3qhD24AKsEYiktq_tN02od8R3z-_65DJpyVE"
 };
