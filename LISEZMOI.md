@@ -12,6 +12,7 @@ Le réseau anonyme et fun des élèves de Mermoz. Chaque gbairai vit 24 h.
 | `manifest.webmanifest`, `sw.js`, icônes | Installation sur téléphone comme une appli |
 | `cover.png` | Image d'aperçu quand on partage le lien |
 | `vercel.json` | Réglage de cache pour Vercel |
+| `notifications.sql`, `api/notify.js`, `package.json` | Les notifications sur le téléphone |
 
 Sans base de données, le site marche en **mode démo** : chaque téléphone ne voit que ses propres gbairais.
 Pour que tout le campus partage le même fil, suivez les 3 étapes ci-dessous (gratuit).
@@ -46,6 +47,25 @@ Pour changer d'administrateur plus tard : `delete from public.moderators;` puis 
 1. Mettez tous les fichiers dans un dépôt GitHub (ex. `mermoz-gbairai-news`).
 2. Sur **vercel.com → Add New → Project**, importez ce dépôt, aucun réglage de build, **Deploy**.
 3. Dans Vercel → **Settings → Domains**, vous pouvez choisir `mermoz-gbairai-news.vercel.app`.
+
+## 4. Activer les notifications (10 minutes)
+
+Les élèves touchent **🔔** en haut du site : leur téléphone est prévenu des nouveaux gbairais (au plus 1 notification toutes les 5 min, sans le texte du gbairai) et de chaque annonce de l'administration.
+
+1. **Supabase → SQL Editor** : collez tout `notifications.sql`, **Run**.
+2. **Vercel → Settings → Environment Variables**, ajoutez :
+   - `SUPABASE_URL` : la même adresse que dans `config.js`
+   - `SUPABASE_SERVICE_KEY` : Supabase → Project Settings → API → clé **service_role** (secrète)
+   - `VAPID_PUBLIC_KEY` : la valeur `vapidPublicKey` de `config.js`
+   - `VAPID_PRIVATE_KEY` : la clé privée (secrète)
+   - `WEBHOOK_SECRET` : un mot de passe de votre choix
+   Puis **Deployments → Redeploy**.
+3. **Supabase → Database → Webhooks → Create a new hook** (deux fois : table `gbairais`, puis table `announcements`) :
+   - Events : **Insert** seulement · Type : **HTTP Request** · Method : **POST**
+   - URL : `https://mermoz-gbairai-news.vercel.app/api/notify`
+   - HTTP Headers : ajoutez `x-webhook-secret` = votre `WEBHOOK_SECRET`
+
+Sur **iPhone**, les notifications ne marchent que si l'élève a ajouté le site à l'écran d'accueil (Partager → « Sur l'écran d'accueil ») et l'ouvre depuis l'icône. Sur Android, ça marche directement dans Chrome.
 
 ## Vos pouvoirs d'administrateur
 
@@ -83,4 +103,4 @@ et exécutez la commande indiquée à la fin de `supabase.sql`.
 
 - Nom : cherchez « Mermoz » dans `index.html` et `manifest.webmanifest`.
 - Jaune principal : `--blue:#FACC15` en haut de `index.html`.
-- Après une mise à jour, changez `mgn-v1` en `mgn-v2` dans `sw.js`.
+- Après une mise à jour, changez le numéro `mgn-v2` (par ex. en `mgn-v3`) dans `sw.js`.
