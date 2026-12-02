@@ -1,0 +1,7 @@
+{
+  "name": "mermoz-gbairai-news",
+  "private": true,
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}
